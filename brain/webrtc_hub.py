@@ -31,6 +31,7 @@ still serves eye control / sensors / config without camera video.
 import asyncio
 import json
 import logging
+import time
 
 log = logging.getLogger(__name__)
 
@@ -150,6 +151,12 @@ class WebRtcHub:
         self._preview_wanted = set()    # ws that requested preview (may predate stream)
         self._fps = 5.0
         self._warned = False
+        # (capture time on the sender's RTP clock, wall-clock arrival) of the
+        # frame being handed to process_frame; None when the frame has no
+        # timestamp. Lets a caller stamp the frame with when it was captured
+        # (webrtc_camera_node, for visual-inertial odometry) instead of when it
+        # was decoded: the arrival jitters by up to a second under load.
+        self.frame_time: tuple[float, float] | None = None
 
     # --------------------------------------------------------------- config
     @property
@@ -219,6 +226,7 @@ class WebRtcHub:
                 frame = await track.recv()
             except Exception:
                 break  # track ended / connection closed
+            arrival = time.time()
             now = loop.time()
             if now - last < 1.0 / self._fps:
                 continue  # drain but skip to throttle detection rate
@@ -231,6 +239,7 @@ class WebRtcHub:
                 bgr = await loop.run_in_executor(None, _to_bgr, frame)
             except Exception:
                 continue
+            self.frame_time = (float(frame.time), arrival) if frame.time is not None else None
             try:
                 await self._process_frame(bgr)
             except Exception:
