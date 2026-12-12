@@ -2,6 +2,12 @@
 
 *English / [日本語](./README.md)*
 
+> [!IMPORTANT]
+> **This repository is archived (no further updates).**
+> The hub server has moved to [smabo-app](https://github.com/smabo-smartphone-robot/smabo-app) on the phone, which now also does image processing and speech recognition (protocol 2).
+> For ROS 2 (Nav2, MoveIt 2), use [smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros).
+> The last release that uses smabo-brain is the tag `v0.2.0`.
+
 > **smabo** is a palm-sized smartphone robot: your phone becomes its face and sensors, and it snaps together like blocks without tools.
 > This repository is the hub server (Python). How to use it: [build guide](https://smabo-smartphone-robot.github.io/en/guides/smabo-brain/). Other repositories: [smabo-smartphone-robot](https://github.com/smabo-smartphone-robot).
 

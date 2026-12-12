@@ -2,6 +2,12 @@
 
 *[English](./README_en.md) / 日本語*
 
+> [!IMPORTANT]
+> **このリポジトリはアーカイブしました（更新しません）。**
+> 中継サーバーはスマホの [smabo-app](https://github.com/smabo-smartphone-robot/smabo-app) に移り、画像処理・音声認識も smabo-app が行うようになりました（プロトコル 2）。
+> ROS 2（Nav2・MoveIt 2）を使うときは [smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros) を使ってください。
+> smabo-brain を使う構成の最後の版は、タグ `v0.2.0` です。
+
 > **smabo（スマボ）** は、手のひらサイズのスマホロボット（スマートフォンロボット）です。手持ちのスマホが顔とセンサーになり、工具なしでブロックのように組み立てられます。
 > このリポジトリは smabo の中継・処理サーバ（Python）です。使い方は [製作ガイド](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)、ほかのリポジトリは [smabo-smartphone-robot](https://github.com/smabo-smartphone-robot) を見てください。
 >
